@@ -16,7 +16,7 @@ const CONFIG = {
   },
 
   /* بديل واحد لكلا النموذجين (Google Apps Script) */
-  SHEET_ENDPOINT: "",
+  SHEET_ENDPOINT: "https://script.google.com/macros/s/AKfycbxAYxqdF18PUgpmO_xJ7JJi2SYAjHqBg5ItNd1qGXXdkL9gWyQ1a0RohfG7sOMdo_Qo/exec",
 
   EVENT: "قدرات تُلهم"
 };
