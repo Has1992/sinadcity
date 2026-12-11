@@ -1,0 +1,7 @@
+# ما يُنشر على الموقع: صفحات التسجيل وملفات assets فقط.
+# ما دون ذلك يبقى في المستودع ولا يُنشر.
+exclude:
+  - README.md
+  - apps-script.gs
+  - excel/
+  - _config.yml
