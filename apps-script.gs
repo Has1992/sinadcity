@@ -4,6 +4,31 @@
  * خطوات الربط في README.md
  */
 
+var COLS = {
+  'F-PR-VIS-01': ['وقت الاستلام','النموذج','الاسم','رقم الجوال','عدد المرافقين','اللقاءات',
+                  'التهيئة','التقييم','ملاحظة الزائر','الموافقة على البيانات'],
+  'F-PR-VOL-01': ['وقت الاستلام','النموذج','الاسم الثلاثي','رقم الجوال','البريد الإلكتروني','الجنس',
+                  'الفئة العمرية','مدينة الإقامة','الجهة','المسارات','الأيام المتاحة','الفترة',
+                  'المهارات','خبرة سابقة','نبذة الخبرة','التهيئة','جهة الطوارئ - الاسم',
+                  'جهة الطوارئ - الجوال','التعهد','الموافقة على البيانات','كيف عرفت عنا']
+};
+
+/** يُشغَّل مرة واحدة لتجهيز الورقتين بالأعمدة الكاملة. */
+function setup() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  [['الزوار', COLS['F-PR-VIS-01']], ['المتطوعون', COLS['F-PR-VOL-01']]].forEach(function (pair) {
+    var sh = ss.getSheetByName(pair[0]) || ss.insertSheet(pair[0]);
+    if (sh.getLastRow() === 0) {
+      sh.getRange(1, 1, 1, pair[1].length).setValues([pair[1]])
+        .setFontWeight('bold').setBackground('#22577B').setFontColor('#ffffff');
+      sh.setFrozenRows(1);
+      sh.setRightToLeft(true);
+    }
+  });
+  var first = ss.getSheetByName('ورقة1') || ss.getSheetByName('Sheet1');
+  if (first && first.getLastRow() === 0 && ss.getSheets().length > 2) ss.deleteSheet(first);
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -16,9 +41,10 @@ function doPost(e) {
 
     const sh = ss.getSheetByName(tab) || ss.insertSheet(tab);
     if (sh.getLastRow() === 0) {
-      sh.appendRow(['وقت الاستلام']);
+      const cols = COLS[p.form] || ['وقت الاستلام'];
+      sh.getRange(1, 1, 1, cols.length).setValues([cols])
+        .setFontWeight('bold').setBackground('#22577B').setFontColor('#ffffff');
       sh.setFrozenRows(1);
-      sh.getRange(1, 1, 1, 1).setFontWeight('bold');
       sh.setRightToLeft(true);
     }
 
@@ -26,7 +52,7 @@ function doPost(e) {
 
     // أضف أي حقل جديد كعمود جديد
     Object.keys(p).forEach(function (k) {
-      if (k === 'form' || k === 'event') return;
+      if (k === 'form' || k === 'event' || k === 'title') return;
       if (headers.indexOf(k) === -1) {
         headers.push(k);
         sh.getRange(1, headers.length).setValue(k).setFontWeight('bold');
@@ -35,6 +61,7 @@ function doPost(e) {
 
     const row = headers.map(function (h, i) {
       if (i === 0) return new Date();
+      if (h === 'النموذج') return p.title || p.form || '';
       return p[h] !== undefined ? p[h] : '';
     });
     sh.appendRow(row);

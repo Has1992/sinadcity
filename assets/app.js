@@ -207,7 +207,7 @@ form.addEventListener("submit", async e => {
         if (!res.ok) throw new Error(res.status);
       } else {
         /* Google Apps Script */
-        const payload = new URLSearchParams({ form: form.dataset.code, event: CONFIG.EVENT });
+        const payload = new URLSearchParams({ form: form.dataset.code, title: form.dataset.title, event: CONFIG.EVENT });
         rows().forEach(([k, v]) => payload.append(k, v));
         await fetch(endpoint, { method:"POST", mode:"no-cors", body:payload });
       }
