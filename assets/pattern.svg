@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" aria-hidden="true">
+  <!-- النمط البصري المستمد من التكوين الهندسي لشعار مدينة سناد -->
+  <g fill="#ffffff">
+    <path d="M6 200 L64 42 L80 70 L34 200 Z" opacity=".22"/>
+    <path d="M52 200 L124 18 L142 48 L86 200 Z" opacity=".30"/>
+    <path d="M104 200 L188 0 L208 32 L142 200 Z" opacity=".22"/>
+    <path d="M164 200 L236 26 L252 56 L198 200 Z" opacity=".14"/>
+    <path d="M224 200 L278 62 L292 88 L254 200 Z" opacity=".10"/>
+  </g>
+</svg>

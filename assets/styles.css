@@ -1,0 +1,214 @@
+/* ===========================================================
+   مدينة سناد للتربية الخاصة — أنماط نماذج فعالية «قدرات تُلهم»
+   الألوان والخطوط وفق دليل الهوية البصرية V.03
+   =========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root{
+  --navy:#22577B;      /* DarkBlue */
+  --navy-d:#18415e;
+  --teal:#2EA1A1;      /* LightSeaGreen */
+  --green:#6CBE99;     /* MediumAquamarine */
+  --green-2:#90C685;   /* DarkSeaGreen */
+  --mint:#C1DFC4;      /* LightSeaGreen */
+  --gray:#575756;      /* DimGray */
+  --ink:#17313f;
+  --line:#e2eaef;
+  --line-2:#eef3f6;
+  --bg:#eef4f4;
+  --amber:#e0a62f;
+  --err:#a4262c;
+  --r:18px;
+  --lh:40px;           /* ارتفاع مجموعة الشعارات */
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding:28px 16px 60px;
+  font-family:"Symbio AR+LT","IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  color:var(--ink);line-height:1.8;
+  background:
+    radial-gradient(900px 400px at 100% -5%, rgba(46,161,161,.13), transparent 62%),
+    radial-gradient(760px 360px at 0% 2%, rgba(108,190,153,.15), transparent 60%),
+    var(--bg);
+}
+.wrap{max-width:760px;margin:0 auto}
+.wrap.narrow{max-width:620px}
+
+/* ===== البطاقة ===== */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  box-shadow:0 24px 60px -34px rgba(23,49,63,.45), 0 2px 6px -4px rgba(23,49,63,.2);
+}
+
+/* ===== شريط الشعارات ===== */
+.topbar{
+  position:relative;background:linear-gradient(130deg,#2b6c93,var(--navy) 58%,#1a4a6b);
+  padding:16px 22px;display:flex;align-items:center;gap:14px;overflow:hidden;
+}
+.topbar::after{ /* النمط البصري المستمد من الشعار */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;
+  background-image:url("pattern.svg");
+  background-repeat:no-repeat;background-position:left -10px bottom -30px;background-size:auto 190%;
+}
+.logos{display:flex;align-items:center;gap:16px;direction:ltr;position:relative;z-index:1}
+/* عرض الشعارات الثلاثة من ملف واحد: سناد، التعليمية، تطوير */
+.logos i{
+  display:block;height:var(--lh);
+  background-image:url("lockup.png");background-repeat:no-repeat;
+  background-size:calc(1649 / 312 * var(--lh)) auto;
+}
+.logos .l-sinad  {width:calc(394 / 312 * var(--lh));background-position:calc(-1232 / 312 * var(--lh)) center}
+.logos .l-talemia{width:calc(334 / 312 * var(--lh));background-position:calc(-762 / 312 * var(--lh)) center}
+.logos .l-tatweer{width:calc(616 / 312 * var(--lh));background-position:calc(-22 / 312 * var(--lh)) center}
+.topbar .spacer{flex:1}
+.topbar .ref{position:relative;z-index:1;color:#bcd7e5;font-size:.76rem;direction:ltr;letter-spacing:.06em}
+
+/* ===== الصدر ===== */
+.hero{padding:30px 24px 26px;text-align:center;border-bottom:1px solid var(--line-2);background:#fff}
+.hero .event{display:block;width:min(286px,66%);height:auto;margin:0 auto 16px}
+.hero h1{margin:0 0 8px;font-size:1.5rem;font-weight:700;color:var(--navy);letter-spacing:-.01em}
+.hero .lede{margin:0 auto;max-width:46ch;color:var(--gray);font-size:.97rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.meta span{
+  display:inline-flex;align-items:center;gap:7px;
+  background:#f4faf7;border:1px solid var(--mint);color:#235;
+  padding:7px 14px;border-radius:999px;font-size:.84rem;font-weight:500;
+}
+.meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);flex:0 0 auto}
+
+/* ===== النموذج ===== */
+form{padding:4px 24px 28px}
+fieldset{border:0;margin:0;padding:26px 0 8px;border-top:1px solid var(--line-2)}
+fieldset:first-of-type{border-top:0;padding-top:22px}
+legend{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:1.08rem;padding:0}
+legend b{
+  width:28px;height:28px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--mint),var(--green));color:#13475f;font-size:.86rem
+}
+.grid{display:grid;gap:18px;grid-template-columns:1fr 1fr;margin-top:18px}
+.grid.one{grid-template-columns:1fr}
+.full{grid-column:1/-1}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+label,.lbl{font-weight:600;font-size:.95rem;color:#1d3a4b}
+.req{color:var(--err)}
+.sub{display:block;font-weight:400;color:var(--gray);font-size:.83rem;margin-top:2px}
+
+input[type=text],input[type=tel],input[type=email],select,textarea{
+  font:inherit;color:var(--ink);background:#fbfdfd;
+  border:1.5px solid var(--line);border-radius:13px;padding:13px 15px;min-height:50px;width:100%;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+textarea{min-height:96px;resize:vertical;line-height:1.7}
+input::placeholder,textarea::placeholder{color:#9fb3bd}
+input:hover,select:hover,textarea:hover{border-color:#c6d8e1;background:#fff}
+input:focus,select:focus,textarea:focus{
+  outline:0;border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(46,161,161,.16)
+}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--err);background:#fdf7f7}
+input[dir=ltr]{text-align:right;letter-spacing:.04em}
+.selwrap{position:relative}
+.selwrap select{appearance:none;padding-left:40px}
+.selwrap::after{
+  content:"";position:absolute;inset-inline-start:16px;top:50%;width:9px;height:9px;
+  border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);
+  transform:translateY(-70%) rotate(45deg);pointer-events:none
+}
+.err{margin:0;color:var(--err);font-size:.85rem;font-weight:600}
+.err::before{content:"⚠ "}
+
+/* خيارات */
+.opts{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:4px}
+.opts.one{grid-template-columns:1fr}
+@media (max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{
+  display:flex;align-items:flex-start;gap:11px;cursor:pointer;font-size:.93rem;
+  border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;background:#fbfdfd;
+  transition:border-color .15s, background .15s, transform .12s;
+}
+.opt:hover{border-color:var(--green);background:#f6fcf9}
+.opt:active{transform:scale(.995)}
+.opt input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--navy);flex:0 0 auto}
+.opt:has(input:checked){border-color:var(--navy);background:#f1f8fb}
+.opt:has(input:checked) > span{color:var(--navy);font-weight:600}
+.opt:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+
+/* ===== النجوم ===== */
+.rate{
+  margin-top:18px;text-align:center;padding:22px 16px 18px;border-radius:16px;
+  background:linear-gradient(180deg,#f5fbf8,#fff);border:1.5px solid var(--mint);
+}
+.rate .q{margin:0 0 4px;font-weight:700;font-size:1.08rem;color:var(--navy)}
+.rate .qs{margin:0 0 16px;font-size:.85rem;color:var(--gray)}
+.stars{display:flex;justify-content:center;gap:4px;direction:rtl}
+.stars label{cursor:pointer;padding:5px;line-height:0;border-radius:10px}
+.stars input{position:absolute;width:1px;height:1px;opacity:0;margin:-1px}
+.stars label:focus-within{outline:3px solid var(--teal);outline-offset:1px}
+.stars svg{width:46px;height:46px;display:block}
+.stars svg path{fill:#e9eff2;stroke:#cfdce2;stroke-width:1.1;transition:fill .12s,transform .12s}
+.stars label.on svg path{fill:var(--amber);stroke:#c08c1d}
+.stars label.on svg{transform:translateY(-1px)}
+.rate .scale{display:flex;justify-content:space-between;max-width:290px;margin:4px auto 0;font-size:.78rem;color:var(--gray)}
+.rate .val{margin:12px 0 0;min-height:1.7em;font-weight:700;color:var(--navy)}
+@media (max-width:420px){.stars svg{width:38px;height:38px}}
+
+/* ===== الأزرار والنتيجة ===== */
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+button{font:inherit;cursor:pointer;border-radius:13px;min-height:54px;padding:0 26px;border:1.5px solid transparent;transition:background .15s,transform .12s,box-shadow .15s}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn-main{
+  flex:1 1 260px;color:#fff;font-weight:700;
+  background:linear-gradient(135deg,#2a6b92,var(--navy));
+  box-shadow:0 12px 26px -16px rgba(34,87,123,.9)
+}
+.btn-main:hover{background:linear-gradient(135deg,#2f769f,#1d4d6e)}
+.btn-main:active{transform:translateY(1px)}
+.btn-ghost{background:#fff;color:var(--navy);border-color:#cfe0e9;font-weight:600}
+.btn-ghost:hover{background:#f3f9fc;border-color:var(--navy)}
+
+.summary,.ok{display:none;margin-top:20px;border-radius:14px;padding:16px 18px}
+.summary[data-show=true],.ok[data-show=true]{display:block}
+.summary{border:1.5px solid var(--err);background:#fdf6f6;color:#7d1d22;font-weight:600}
+.summary ul{margin:8px 0 0;padding-inline-start:20px;font-weight:500}
+.ok{border:1.5px solid var(--green);background:linear-gradient(180deg,#f3fbf7,#fff);color:#1d5c43}
+.ok h2{margin:0 0 6px;font-size:1.08rem;color:#14543c}
+.ok p{margin:0 0 12px;font-size:.93rem}
+.ok pre{
+  margin:0 0 12px;background:#fff;border:1px solid #cce8da;border-radius:12px;padding:13px;
+  max-height:210px;overflow:auto;font:inherit;font-size:.83rem;white-space:pre-wrap;direction:rtl;text-align:right
+}
+
+/* ===== شريط الحسابات ===== */
+.footbar{
+  display:flex;align-items:center;gap:11px;direction:ltr;
+  padding:14px 24px;border-top:1px solid var(--line-2);background:#fcfefe
+}
+.footbar img{height:20px;width:auto;display:block}
+.footbar .handle{color:var(--navy);font-weight:600;font-size:.9rem}
+.footbar .rule{flex:1;height:1px;background:var(--line)}
+.footbar .tel{color:var(--gray);font-size:.86rem;direction:ltr}
+
+footer{margin-top:20px;text-align:center;color:var(--gray);font-size:.86rem;line-height:2}
+footer a{color:var(--navy)}
+footer .slogan{color:var(--navy);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:520px){
+  :root{--lh:30px}
+  body{padding:16px 12px 44px}
+  .topbar{padding:14px 16px}
+  .topbar .ref{display:none}
+  .hero{padding:24px 18px 22px}
+  .hero h1{font-size:1.3rem}
+  form{padding:4px 18px 24px}
+  .footbar{padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body{background:#fff;padding:0}
+  .card{box-shadow:none}
+  .actions,.footbar,footer{display:none}
+}

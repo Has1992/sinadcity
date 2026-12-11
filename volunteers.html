@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22577B">
+<link rel="icon" href="assets/qudrat.png">
+<link rel="stylesheet" href="assets/styles.css">
+<title>تسجيل المتطوعين في قدرات تُلهم</title>
+<meta name="description" content="نموذج تسجيل المتطوعين في فعالية قدرات تُلهم، مدينة سناد للتربية الخاصة بمكة المكرمة.">
+</head>
+<body>
+<div class="wrap">
+ <div class="card">
+  <header class="topbar">
+    <div class="logos">
+      <i class="l-sinad" role="img" aria-label="مدينة سناد للتربية الخاصة"></i>
+      <i class="l-talemia" role="img" aria-label="شركة التعليمية"></i>
+      <i class="l-tatweer" role="img" aria-label="مجموعة تطوير التعليم القابضة"></i>
+    </div>
+    <span class="spacer"></span>
+    <span class="ref">F-PR-VOL-01</span>
+  </header>
+
+  <section class="hero">
+    <img class="event" src="assets/qudrat.png" alt="قدرات تُلهم">
+    <h1>تسجيل المتطوعين</h1>
+    <p class="lede">فعالية اليوم العالمي للأشخاص ذوي الإعاقة، نحتفي فيها بقدرات طلابنا ونُكرّم إنجازاتهم.</p>
+    <div class="meta">
+      <span>الأحد ٤ رجب ١٤٤٨هـ، ١٣ ديسمبر ٢٠٢٦م</span>
+      <span>الحفل الخطابي ٩:٠٠ إلى ١٠:٠٠ صباحًا</span>
+      <span>الفعاليات المصاحبة تستمر إلى ٣ مساءً</span>
+      <span>مقر مدينة سناد بمكة المكرمة</span>
+    </div>
+  </section>
+
+  <form id="f" novalidate data-code="F-PR-VOL-01" data-title="تسجيل متطوع">
+
+    <fieldset>
+      <legend><b>١</b> البيانات الأساسية</legend>
+      <div class="grid">
+        <div class="field full">
+          <label for="name">الاسم الثلاثي <span class="req">*</span>
+            <span class="sub">كما تريد أن يظهر في بطاقة التطوع</span></label>
+          <input id="name" name="الاسم الثلاثي" type="text" autocomplete="name" maxlength="60"
+                 required data-v="name3" data-label="الاسم الثلاثي" aria-describedby="name-err"
+                 placeholder="مثال: محمد عبدالله الزهراني">
+          <p class="err" id="name-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">رقم الجوال <span class="req">*</span>
+            <span class="sub">يبدأ بـ 05، وعليه نرسل التأكيد</span></label>
+          <input id="phone" name="رقم الجوال" type="tel" dir="ltr" inputmode="tel" autocomplete="tel"
+                 maxlength="17" required data-v="phone" data-label="رقم الجوال" aria-describedby="phone-err"
+                 placeholder="05XXXXXXXX">
+          <p class="err" id="phone-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email">البريد الإلكتروني <span class="sub">اختياري</span></label>
+          <input id="email" name="البريد الإلكتروني" type="email" dir="ltr" autocomplete="email"
+                 data-v="email" aria-describedby="email-err" placeholder="name@example.com">
+          <p class="err" id="email-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <span class="lbl" id="g-lbl">الجنس <span class="req">*</span>
+            <span class="sub">لتوزيع المهام على مسارات الحفل</span></span>
+          <div class="opts" role="radiogroup" aria-labelledby="g-lbl"
+               data-need="الجنس" data-err="g-err" data-msg="اختر الجنس.">
+            <label class="opt"><input type="radio" name="الجنس" value="ذكر"><span>ذكر</span></label>
+            <label class="opt"><input type="radio" name="الجنس" value="أنثى"><span>أنثى</span></label>
+          </div>
+          <p class="err" id="g-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="age">الفئة العمرية <span class="req">*</span></label>
+          <span class="selwrap">
+            <select id="age" name="الفئة العمرية" required data-label="الفئة العمرية" aria-describedby="age-err">
+              <option value="">اختر…</option>
+              <option>١٦ – ١٧ سنة (بموافقة ولي الأمر)</option>
+              <option>١٨ – ٢٤ سنة</option>
+              <option>٢٥ – ٣٤ سنة</option>
+              <option>٣٥ – ٤٩ سنة</option>
+              <option>٥٠ سنة وأكثر</option>
+            </select>
+          </span>
+          <p class="err" id="age-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="city">مدينة الإقامة</label>
+          <input id="city" name="مدينة الإقامة" type="text" maxlength="40" value="مكة المكرمة">
+        </div>
+
+        <div class="field">
+          <label for="org">الجهة الدراسية أو جهة العمل <span class="sub">اختياري</span></label>
+          <input id="org" name="الجهة" type="text" maxlength="60" placeholder="مثال: جامعة أم القرى">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>٢</b> المسار التطوعي</legend>
+      <div class="grid one">
+        <div class="field">
+          <span class="lbl" id="t-lbl">المسارات المفضّلة <span class="req">*</span>
+            <span class="sub">اختر مسارًا واحدًا على الأقل</span></span>
+          <div class="opts" role="group" aria-labelledby="t-lbl"
+               data-need="المسارات" data-err="t-err" data-msg="اختر مسارًا تطوعيًا واحدًا على الأقل.">
+            <label class="opt"><input type="checkbox" name="المسارات" value="الاستقبال والتسجيل"><span>الاستقبال والتسجيل</span></label>
+            <label class="opt"><input type="checkbox" name="المسارات" value="إرشاد الزوار وتنظيم المداخل"><span>إرشاد الزوار وتنظيم المداخل</span></label>
+            <label class="opt"><input type="checkbox" name="المسارات" value="مساندة الأشخاص ذوي الإعاقة"><span>مساندة الأشخاص ذوي الإعاقة <span class="sub">بعد لقاء تهيئة قصير</span></span></label>
+            <label class="opt"><input type="checkbox" name="المسارات" value="التنظيم داخل القاعة"><span>التنظيم داخل القاعة</span></label>
+            <label class="opt"><input type="checkbox" name="المسارات" value="جولات المعرض المصاحب"><span>جولات المعرض المصاحب</span></label>
+            <label class="opt"><input type="checkbox" name="المسارات" value="التصوير وصناعة المحتوى"><span>التصوير وصناعة المحتوى</span></label>
+            <label class="opt"><input type="checkbox" name="المسارات" value="الضيافة"><span>الضيافة</span></label>
+            <label class="opt"><input type="checkbox" name="المسارات" value="الدعم اللوجستي والتجهيز"><span>الدعم اللوجستي والتجهيز</span></label>
+          </div>
+          <p class="err" id="t-err" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <span class="lbl" id="av-lbl">الأيام المتاحة لديك <span class="req">*</span></span>
+          <div class="opts one" role="group" aria-labelledby="av-lbl"
+               data-need="الأيام المتاحة" data-err="av-err" data-msg="اختر يومًا واحدًا على الأقل.">
+            <label class="opt"><input type="checkbox" name="الأيام المتاحة" value="يوم الحفل"><span>يوم الحفل</span></label>
+            <label class="opt"><input type="checkbox" name="الأيام المتاحة" value="أيام التحضير قبل الحفل"><span>أيام التحضير قبل الحفل</span></label>
+            <label class="opt"><input type="checkbox" name="الأيام المتاحة" value="لقاء التهيئة"><span>لقاء التهيئة</span></label>
+          </div>
+          <p class="err" id="av-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <span class="lbl" id="sh-lbl">الفترة المناسبة <span class="req">*</span></span>
+          <div class="opts one" role="radiogroup" aria-labelledby="sh-lbl"
+               data-need="الفترة" data-err="sh-err" data-msg="اختر الفترة المناسبة.">
+            <label class="opt"><input type="radio" name="الفترة" value="صباحية"><span>صباحية</span></label>
+            <label class="opt"><input type="radio" name="الفترة" value="مسائية"><span>مسائية</span></label>
+            <label class="opt"><input type="radio" name="الفترة" value="الفترتان"><span>الفترتان</span></label>
+          </div>
+          <p class="err" id="sh-err" role="alert" hidden></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>٣</b> المهارات والخبرة</legend>
+      <div class="grid one">
+        <div class="field">
+          <span class="lbl" id="sk-lbl">مهارات تخدم الحفل <span class="sub">اختياري</span></span>
+          <div class="opts" role="group" aria-labelledby="sk-lbl">
+            <label class="opt"><input type="checkbox" name="المهارات" value="لغة الإشارة"><span>لغة الإشارة</span></label>
+            <label class="opt"><input type="checkbox" name="المهارات" value="التعامل مع خط برايل"><span>التعامل مع خط برايل</span></label>
+            <label class="opt"><input type="checkbox" name="المهارات" value="إسعافات أولية"><span>إسعافات أولية</span></label>
+            <label class="opt"><input type="checkbox" name="المهارات" value="اللغة الإنجليزية"><span>اللغة الإنجليزية</span></label>
+            <label class="opt"><input type="checkbox" name="المهارات" value="التصوير أو المونتاج"><span>التصوير أو المونتاج</span></label>
+            <label class="opt"><input type="checkbox" name="المهارات" value="قيادة فرق وتنظيم"><span>قيادة فرق وتنظيم</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <span class="lbl" id="ex-lbl">خبرة في التطوع مع الأشخاص ذوي الإعاقة</span>
+          <div class="opts" role="radiogroup" aria-labelledby="ex-lbl">
+            <label class="opt"><input type="radio" name="خبرة سابقة" value="نعم"><span>نعم</span></label>
+            <label class="opt"><input type="radio" name="خبرة سابقة" value="لا، وهذه أول مرة"><span>لا، وهذه أول مرة</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="exp">نبذة عن خبرتك <span class="sub">اختياري</span></label>
+          <textarea id="exp" name="نبذة الخبرة" maxlength="300" placeholder="الجهة، ونوع العمل التطوعي، والمدة."></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>٤</b> ما يجعل مشاركتك أيسر</legend>
+      <div class="grid one">
+        <div class="field">
+          <span class="lbl" id="ac-lbl">هل تحتاج إلى تهيئة تسهّل مشاركتك؟ <span class="sub">اختياري</span></span>
+          <div class="opts" role="group" aria-labelledby="ac-lbl">
+            <label class="opt"><input type="checkbox" name="التهيئة" value="مسار خالٍ من العوائق"><span>مسار خالٍ من العوائق</span></label>
+            <label class="opt"><input type="checkbox" name="التهيئة" value="مترجم لغة إشارة"><span>مترجم لغة إشارة</span></label>
+            <label class="opt"><input type="checkbox" name="التهيئة" value="مواد بخط كبير أو برايل"><span>مواد بخط كبير أو برايل</span></label>
+            <label class="opt"><input type="checkbox" name="التهيئة" value="مكان هادئ للراحة"><span>مكان هادئ للراحة</span></label>
+            <label class="opt"><input type="checkbox" name="التهيئة" value="مهمة بجلوس"><span>مهمة بجلوس لا تتطلب وقوفًا طويلًا</span></label>
+            <label class="opt"><input type="checkbox" name="التهيئة" value="لا أحتاج شيئًا"><span>لا أحتاج شيئًا</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="ename">اسم شخص للتواصل في الطوارئ <span class="req">*</span></label>
+          <input id="ename" name="جهة الطوارئ - الاسم" type="text" maxlength="60" required
+                 data-v="name2" data-label="جهة الطوارئ" aria-describedby="ename-err" placeholder="الاسم وصلة القرابة">
+          <p class="err" id="ename-err" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="ephone">رقم جواله <span class="req">*</span></label>
+          <input id="ephone" name="جهة الطوارئ - الجوال" type="tel" dir="ltr" inputmode="tel" maxlength="17"
+                 required data-v="phone" data-label="جوال جهة الطوارئ" aria-describedby="ephone-err" placeholder="05XXXXXXXX">
+          <p class="err" id="ephone-err" role="alert" hidden></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>٥</b> الإقرار</legend>
+      <div class="opts one" data-need="التعهد" data-err="c1-err" data-msg="الإقرار بالتعهد مطلوب.">
+        <label class="opt"><input type="checkbox" name="التعهد" value="ملتزم بحضور لقاء التهيئة وبتعليمات المنظمين">
+          <span>أتعهد بحضور لقاء التهيئة قبل الحفل، وبالالتزام بتعليمات المنظمين وبخصوصية طلابنا وأسرهم، فلا أنشر صورًا أو أسماءً دون إذن. <span class="req">*</span></span></label>
+      </div>
+      <p class="err" id="c1-err" role="alert" hidden></p>
+
+      <div class="opts one" style="margin-top:10px" data-need="الموافقة على البيانات" data-err="c2-err" data-msg="الموافقة على استخدام البيانات مطلوبة.">
+        <label class="opt"><input type="checkbox" name="الموافقة على البيانات" value="موافق">
+          <span>أوافق على استخدام بياناتي لأغراض تنظيم الحفل والتواصل معي، وفق نظام حماية البيانات الشخصية. <span class="req">*</span></span></label>
+      </div>
+      <p class="err" id="c2-err" role="alert" hidden></p>
+
+      <div class="grid one" style="margin-top:18px">
+        <div class="field">
+          <label for="src">كيف عرفت عن فرصة التطوع؟ <span class="sub">اختياري</span></label>
+          <span class="selwrap">
+            <select id="src" name="كيف عرفت عنا">
+              <option value="">اختر…</option>
+              <option>حساب مدينة سناد على X</option>
+              <option>إنستغرام أو سناب شات</option>
+              <option>صديق أو قريب</option>
+              <option>جهة دراسية أو جهة عمل</option>
+              <option>منصة تطوعية</option>
+              <option>أخرى</option>
+            </select>
+          </span>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" class="btn-main">إرسال التسجيل</button>
+      <button type="button" class="btn-ghost" data-copy>نسخ البيانات</button>
+      <button type="reset" class="btn-ghost">تفريغ النموذج</button>
+    </div>
+
+    <div class="summary" id="summary" role="alert" aria-live="assertive"></div>
+    <div class="ok" id="ok" role="status" aria-live="polite"></div>
+  </form>
+
+  <div class="footbar">
+    <img src="assets/social.png" alt="حسابات مدينة سناد على سناب شات وإكس وإنستغرام ويوتيوب">
+    <span class="handle" dir="ltr">@sinad_City</span>
+    <span class="rule"></span>
+    <span class="tel" dir="ltr">920034407</span>
+  </div>
+ </div>
+
+  <footer>
+    <div>للاستفسار: <a href="tel:920034407" dir="ltr">920034407</a> · <a href="mailto:info.mk@tdsc.sa" dir="ltr">info.mk@tdsc.sa</a></div>
+    <div>مدينة سناد للتربية الخاصة بمكة المكرمة · #مدينة_سناد</div>
+    <div class="slogan">نحن سندك.</div>
+  </footer>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

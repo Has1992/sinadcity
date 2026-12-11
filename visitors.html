@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22577B">
+<link rel="icon" href="assets/qudrat.png">
+<link rel="stylesheet" href="assets/styles.css">
+<title>تسجيل الزوار في قدرات تُلهم</title>
+<meta name="description" content="نموذج تسجيل الزوار في فعالية قدرات تُلهم، مدينة سناد للتربية الخاصة بمكة المكرمة.">
+</head>
+<body>
+<div class="wrap narrow">
+ <div class="card">
+  <header class="topbar">
+    <div class="logos">
+      <i class="l-sinad" role="img" aria-label="مدينة سناد للتربية الخاصة"></i>
+      <i class="l-talemia" role="img" aria-label="شركة التعليمية"></i>
+      <i class="l-tatweer" role="img" aria-label="مجموعة تطوير التعليم القابضة"></i>
+    </div>
+    <span class="spacer"></span>
+    <span class="ref">F-PR-VIS-01</span>
+  </header>
+
+  <section class="hero">
+    <img class="event" src="assets/qudrat.png" alt="قدرات تُلهم">
+    <h1>تسجيل الزوار</h1>
+    <p class="lede">فعالية اليوم العالمي للأشخاص ذوي الإعاقة. حضورك سندٌ لطلابنا.</p>
+    <div class="meta">
+      <span>الأحد ٤ رجب ١٤٤٨هـ، ١٣ ديسمبر ٢٠٢٦م</span>
+      <span>الحفل الخطابي ٩:٠٠ إلى ١٠:٠٠ صباحًا</span>
+      <span>الفعاليات المصاحبة تستمر إلى ٣ مساءً</span>
+      <span>مقر مدينة سناد بمكة المكرمة</span>
+    </div>
+  </section>
+
+  <form id="f" novalidate data-code="F-PR-VIS-01" data-title="تسجيل زائر">
+
+    <fieldset>
+      <legend><b>١</b> بيانات الزائر</legend>
+      <div class="grid one">
+        <div class="field">
+          <label for="name">الاسم <span class="req">*</span>
+            <span class="sub">الاسم الأول والعائلة، كما تريد أن يظهر في بطاقة الدخول</span></label>
+          <input id="name" name="الاسم" type="text" autocomplete="name" maxlength="60"
+                 required data-v="name2" data-label="الاسم" aria-describedby="name-err"
+                 placeholder="مثال: سارة الحارثي">
+          <p class="err" id="name-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">رقم الجوال <span class="req">*</span>
+            <span class="sub">يبدأ بـ 05، وعليه نرسل بطاقة الدخول</span></label>
+          <input id="phone" name="رقم الجوال" type="tel" dir="ltr" inputmode="tel" autocomplete="tel"
+                 maxlength="17" required data-v="phone" data-label="رقم الجوال" aria-describedby="phone-err"
+                 placeholder="05XXXXXXXX">
+          <p class="err" id="phone-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="guests">عدد المرافقين <span class="sub">اختياري</span></label>
+          <span class="selwrap">
+            <select id="guests" name="عدد المرافقين">
+              <option value="لا يوجد">لا يوجد</option>
+              <option>١</option><option>٢</option><option>٣</option>
+              <option>٤</option><option>٥ أو أكثر</option>
+            </select>
+          </span>
+        </div>
+
+        <div class="field">
+          <span class="lbl" id="mt-lbl">اللقاء الذي تنوي حضوره <span class="sub">اختياري، ولك أن تختار اللقاءين</span></span>
+          <div class="opts one" role="group" aria-labelledby="mt-lbl">
+            <label class="opt"><input type="checkbox" name="اللقاءات" value="أساسيات التأهيل الوظيفي للفم (OPT) وتطبيقاته في جلسات النطق، ١٢:٠٠م">
+              <span>أساسيات التأهيل الوظيفي للفم (OPT) وتطبيقاته في جلسات النطق <span class="sub">١٢:٠٠م</span></span></label>
+            <label class="opt"><input type="checkbox" name="اللقاءات" value="الإعاقة السمعية وأبجدية هجاء الأصابع، ١:٠٠م">
+              <span>الإعاقة السمعية وأبجدية هجاء الأصابع <span class="sub">١:٠٠م</span></span></label>
+            <label class="opt"><input type="checkbox" name="اللقاءات" value="الحفل الخطابي فقط"><span>الحفل الخطابي فقط</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="lbl" id="ac-lbl">هل تحتاج إلى تهيئة تسهّل حضورك؟ <span class="sub">اختياري</span></span>
+          <div class="opts" role="group" aria-labelledby="ac-lbl">
+            <label class="opt"><input type="checkbox" name="التهيئة" value="مقعد قريب من المسرح"><span>مقعد قريب من المسرح</span></label>
+            <label class="opt"><input type="checkbox" name="التهيئة" value="مسار ومقعد لكرسي متحرك"><span>مسار ومقعد لكرسي متحرك</span></label>
+            <label class="opt"><input type="checkbox" name="التهيئة" value="ترجمة بلغة الإشارة"><span>ترجمة بلغة الإشارة</span></label>
+            <label class="opt"><input type="checkbox" name="التهيئة" value="مكان هادئ للراحة"><span>مكان هادئ للراحة</span></label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>٢</b> سؤال واحد</legend>
+
+      <div class="rate">
+        <p class="q" id="rq">كيف كانت تجربتك في «قدرات تُلهم»؟</p>
+        <p class="qs">من نجمة واحدة إلى خمس نجوم</p>
+
+        <div class="stars" role="radiogroup" aria-labelledby="rq" id="stars">
+          <label data-i="1"><input type="radio" name="التقييم" value="١ من ٥، لم تكن جيدة" aria-label="نجمة واحدة، لم تكن جيدة">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.5l1.1-6.5-4.7-4.6 6.5-.95z"/></svg></label>
+          <label data-i="2"><input type="radio" name="التقييم" value="٢ من ٥، مقبولة" aria-label="نجمتان، مقبولة">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.5l1.1-6.5-4.7-4.6 6.5-.95z"/></svg></label>
+          <label data-i="3"><input type="radio" name="التقييم" value="٣ من ٥، جيدة" aria-label="ثلاث نجوم، جيدة">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.5l1.1-6.5-4.7-4.6 6.5-.95z"/></svg></label>
+          <label data-i="4"><input type="radio" name="التقييم" value="٤ من ٥، جيدة جدًا" aria-label="أربع نجوم، جيدة جدًا">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.5l1.1-6.5-4.7-4.6 6.5-.95z"/></svg></label>
+          <label data-i="5"><input type="radio" name="التقييم" value="٥ من ٥، ممتازة" aria-label="خمس نجوم، ممتازة">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.5l1.1-6.5-4.7-4.6 6.5-.95z"/></svg></label>
+        </div>
+        <div class="scale"><span>لم تكن جيدة</span><span>ممتازة</span></div>
+        <p class="val" id="rval" aria-live="polite"></p>
+      </div>
+
+      <div class="grid one" style="margin-top:18px">
+        <div class="field">
+          <label for="note">ما الذي يستحق أن نكرّره، أو أن نحسّنه؟ <span class="sub">اختياري</span></label>
+          <textarea id="note" name="ملاحظة الزائر" maxlength="200" placeholder="جملة واحدة تكفي."></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>٣</b> الموافقة</legend>
+      <div class="opts one" data-need="الموافقة على البيانات" data-err="c-err"
+           data-msg="الموافقة على استخدام البيانات مطلوبة.">
+        <label class="opt"><input type="checkbox" name="الموافقة على البيانات" value="موافق">
+          <span>أوافق على استخدام الاسم ورقم الجوال لأغراض تنظيم الحفل والتواصل معي، وفق نظام حماية البيانات الشخصية. <span class="req">*</span></span></label>
+      </div>
+      <p class="err" id="c-err" role="alert" hidden></p>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" class="btn-main">إرسال التسجيل</button>
+      <button type="button" class="btn-ghost" data-copy>نسخ البيانات</button>
+    </div>
+
+    <div class="summary" id="summary" role="alert" aria-live="assertive"></div>
+    <div class="ok" id="ok" role="status" aria-live="polite"></div>
+  </form>
+
+  <div class="footbar">
+    <img src="assets/social.png" alt="حسابات مدينة سناد على سناب شات وإكس وإنستغرام ويوتيوب">
+    <span class="handle" dir="ltr">@sinad_City</span>
+    <span class="rule"></span>
+    <span class="tel" dir="ltr">920034407</span>
+  </div>
+ </div>
+
+  <footer>
+    <div>للاستفسار: <a href="tel:920034407" dir="ltr">920034407</a> · <a href="mailto:info.mk@tdsc.sa" dir="ltr">info.mk@tdsc.sa</a></div>
+    <div>مدينة سناد للتربية الخاصة بمكة المكرمة · #مدينة_سناد</div>
+    <div class="slogan">نحن سندك.</div>
+  </footer>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
