@@ -7,8 +7,15 @@ const CONFIG = {
   /* بريد إدارة العلاقات العامة */
   PR_EMAIL: "sinad.pr.mk@tdsc.sa",
 
-  /* رابط Google Apps Script لربط النتائج بجدول إكسل.
-     اتركه فارغًا ليعمل الإرسال بالبريد. خطوات الربط في README.md */
+  /* روابط الإرسال إلى إكسل.
+     ضع رابط تدفّق Power Automate لكل نموذج (نوع «عند استلام طلب HTTP»).
+     إن تُرك فارغًا عمل الإرسال بالبريد. خطوات الربط في README.md */
+  ENDPOINTS: {
+    "F-PR-VIS-01": "",   /* جدول الزوار */
+    "F-PR-VOL-01": ""    /* جدول المتطوعين */
+  },
+
+  /* بديل واحد لكلا النموذجين (Google Apps Script) */
   SHEET_ENDPOINT: "",
 
   EVENT: "قدرات تُلهم"
@@ -181,11 +188,29 @@ form.addEventListener("submit", async e => {
   const first = (form.querySelector("[data-v^=name]").value.split(" ")[0]) || "";
   let note;
 
-  if (CONFIG.SHEET_ENDPOINT){
-    const payload = new URLSearchParams({ form: form.dataset.code, event: CONFIG.EVENT });
-    rows().forEach(([k, v]) => payload.append(k, v));
+  const endpoint = (CONFIG.ENDPOINTS && CONFIG.ENDPOINTS[form.dataset.code]) || CONFIG.SHEET_ENDPOINT;
+
+  if (endpoint){
     try {
-      await fetch(CONFIG.SHEET_ENDPOINT, { method:"POST", mode:"no-cors", body:payload });
+      if (/logic\.azure\.com/i.test(endpoint)){
+        /* Power Automate: صف واحد في جدول إكسل */
+        const obj = {
+          "وقت الاستلام": new Date().toLocaleString("sv-SE"),
+          "النموذج": form.dataset.title
+        };
+        rows().forEach(([k, v]) => { obj[k] = v; });
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(obj)
+        });
+        if (!res.ok) throw new Error(res.status);
+      } else {
+        /* Google Apps Script */
+        const payload = new URLSearchParams({ form: form.dataset.code, event: CONFIG.EVENT });
+        rows().forEach(([k, v]) => payload.append(k, v));
+        await fetch(endpoint, { method:"POST", mode:"no-cors", body:payload });
+      }
       note = "وصلنا تسجيلك، وسنتواصل معك على الجوال.";
     } catch {
       note = "تعذّر الإرسال التلقائي. انسخ البيانات وأرسلها إلى " + CONFIG.PR_EMAIL + ".";
