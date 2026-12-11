@@ -156,18 +156,6 @@ function asText(){
 }
 const esc = s => s.replace(/[<>&]/g, c => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;" }[c]));
 
-async function copyData(){
-  const txt = asText();
-  try { await navigator.clipboard.writeText(txt); }
-  catch {
-    const ta = document.createElement("textarea");
-    ta.value = txt; document.body.appendChild(ta); ta.select();
-    document.execCommand("copy"); ta.remove();
-  }
-  alert("نُسخت البيانات.");
-}
-$$("[data-copy]").forEach(b => b.addEventListener("click", copyData));
-
 /* ---------- الإرسال ---------- */
 form.addEventListener("submit", async e => {
   e.preventDefault();
@@ -213,7 +201,7 @@ form.addEventListener("submit", async e => {
       }
       note = "وصلنا تسجيلك، وسنتواصل معك على الجوال.";
     } catch {
-      note = "تعذّر الإرسال التلقائي. انسخ البيانات وأرسلها إلى " + CONFIG.PR_EMAIL + ".";
+      note = "تعذّر الإرسال، فأعد المحاولة بعد لحظات.";
     }
   } else {
     const subject = form.dataset.title + " في " + CONFIG.EVENT + ": " + form.querySelector("[data-v^=name]").value;
@@ -224,8 +212,6 @@ form.addEventListener("submit", async e => {
 
   ok.dataset.show = "true";
   ok.innerHTML = "<h2>شكرًا لك " + esc(first) + "</h2><p>" + esc(note) + "</p>" +
-                 "<pre>" + esc(body) + "</pre>" +
-                 '<button type="button" class="btn-ghost" data-copy>نسخ البيانات</button>';
-  $("[data-copy]", ok).addEventListener("click", copyData);
+                 "<pre>" + esc(body) + "</pre>";
   ok.scrollIntoView({ block:"center" });
 });
