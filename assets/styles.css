@@ -216,3 +216,7 @@ footer .slogan{color:var(--navy);font-weight:700}
 .ok .sig{margin:14px 0 0;font-weight:700;color:var(--navy)}
 
 [hidden]{display:none !important}
+
+.mt-18{margin-top:18px}
+.mt-10{margin-top:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

@@ -4,18 +4,7 @@
    =========================================================== */
 
 const CONFIG = {
-  /* بريد إدارة العلاقات العامة */
-  PR_EMAIL: "sinad.pr.mk@tdsc.sa",
-
-  /* روابط الإرسال إلى إكسل.
-     ضع رابط تدفّق Power Automate لكل نموذج (نوع «عند استلام طلب HTTP»).
-     إن تُرك فارغًا عمل الإرسال بالبريد. خطوات الربط في README.md */
-  ENDPOINTS: {
-    "F-PR-VIS-01": "",   /* جدول الزوار */
-    "F-PR-VOL-01": ""    /* جدول المتطوعين */
-  },
-
-  /* بديل واحد لكلا النموذجين (Google Apps Script) */
+  /* تطبيق الويب الذي يستقبل التسجيلات ويكتبها في الجدول */
   SHEET_ENDPOINT: "https://script.google.com/macros/s/AKfycbxAYxqdF18PUgpmO_xJ7JJi2SYAjHqBg5ItNd1qGXXdkL9gWyQ1a0RohfG7sOMdo_Qo/exec",
 
   EVENT: "قدرات تُلهم"
@@ -136,12 +125,17 @@ if (starBox){
 }
 
 /* ---------- جمع البيانات ---------- */
+const MAXLEN = 500;          /* سقف طول أي قيمة */
+const HP = "hp";             /* حقل مصيدة البريد الآلي */
+
 function rows(){
   const data = new FormData(form), out = [], seen = new Set();
   for (const key of data.keys()){
-    if (seen.has(key)) continue;
+    if (key === HP || seen.has(key)) continue;
     seen.add(key);
-    const vals = data.getAll(key).map(v => String(v).trim()).filter(Boolean);
+    const vals = data.getAll(key)
+      .map(v => String(v).trim().slice(0, MAXLEN))
+      .filter(Boolean);
     if (vals.length) out.push([key, vals.join(" / ")]);
   }
   return out;
@@ -183,40 +177,26 @@ form.addEventListener("submit", async e => {
   form.dataset.sending = "true";
   if (btn) { btn.disabled = true; btn.textContent = "جارٍ الإرسال…"; }
 
-  const endpoint = (CONFIG.ENDPOINTS && CONFIG.ENDPOINTS[form.dataset.code]) || CONFIG.SHEET_ENDPOINT;
+  const trap = $("[name=" + HP + "]", form);
 
-  if (endpoint){
+  if (trap && trap.value.trim()){
+    /* مصيدة البريد الآلي: لا نرسل شيئًا، ولا نكشف السبب */
+    note = "وصلنا تسجيلك، وسنتواصل معك على الجوال.";
+    sent = true;
+  } else {
     try {
-      if (/logic\.azure\.com/i.test(endpoint)){
-        /* Power Automate: صف واحد في جدول إكسل */
-        const obj = {
-          "وقت الاستلام": new Date().toLocaleString("sv-SE"),
-          "النموذج": form.dataset.title
-        };
-        rows().forEach(([k, v]) => { obj[k] = v; });
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(obj)
-        });
-        if (!res.ok) throw new Error(res.status);
-      } else {
-        /* Google Apps Script */
-        const payload = new URLSearchParams({ form: form.dataset.code, title: form.dataset.title, event: CONFIG.EVENT });
-        rows().forEach(([k, v]) => payload.append(k, v));
-        await fetch(endpoint, { method:"POST", mode:"no-cors", body:payload });
-      }
+      const payload = new URLSearchParams({
+        form:  form.dataset.code,
+        title: form.dataset.title,
+        event: CONFIG.EVENT
+      });
+      rows().forEach(([k, v]) => payload.append(k, v));
+      await fetch(CONFIG.SHEET_ENDPOINT, { method:"POST", mode:"no-cors", body:payload });
       note = "وصلنا تسجيلك، وسنتواصل معك على الجوال.";
       sent = true;
     } catch {
       note = "تعذّر الإرسال، فأعد المحاولة بعد لحظات.";
     }
-  } else {
-    const subject = form.dataset.title + " في " + CONFIG.EVENT + ": " + form.querySelector("[data-v^=name]").value;
-    window.location.href = "mailto:" + CONFIG.PR_EMAIL +
-      "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    note = "اضغط «إرسال» في نافذة البريد ليصلنا تسجيلك.";
-    sent = true;
   }
 
   form.dataset.sending = "false";

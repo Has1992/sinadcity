@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#22577B">
 <link rel="icon" href="assets/qudrat.png">
@@ -114,7 +116,7 @@
         <p class="val" id="rval" aria-live="polite"></p>
       </div>
 
-      <div class="grid one" style="margin-top:18px">
+      <div class="grid one mt-18">
         <div class="field">
           <label for="note">ما الذي يستحق أن نكرّره، أو أن نحسّنه؟ <span class="sub">اختياري</span></label>
           <textarea id="note" name="ملاحظة الزائر" maxlength="200" placeholder="جملة واحدة تكفي."></textarea>
@@ -131,6 +133,10 @@
       </div>
       <p class="err" id="c-err" role="alert" hidden></p>
     </fieldset>
+
+    <div class="hp" aria-hidden="true">
+      <label>اترك هذا الحقل فارغًا<input type="text" name="hp" tabindex="-1" autocomplete="off"></label>
+    </div>
 
     <div class="actions">
       <button type="submit" class="btn-main">إرسال التسجيل</button>
