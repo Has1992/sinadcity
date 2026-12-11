@@ -13,6 +13,14 @@ var COLS = {
                   'جهة الطوارئ - الجوال','التعهد','الموافقة على البيانات','كيف عرفت عنا']
 };
 
+/** أعمدة الجوال نصّية حتى لا يسقط الصفر الأول. */
+function textCols_(sh, headers) {
+  ['رقم الجوال', 'جهة الطوارئ - الجوال'].forEach(function (h) {
+    var i = headers.indexOf(h);
+    if (i >= 0) sh.getRange(2, i + 1, Math.max(sh.getMaxRows() - 1, 1), 1).setNumberFormat('@');
+  });
+}
+
 /** يُشغَّل مرة واحدة لتجهيز الورقتين بالأعمدة الكاملة. */
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -24,6 +32,7 @@ function setup() {
       sh.setFrozenRows(1);
       sh.setRightToLeft(true);
     }
+    textCols_(sh, pair[1]);
   });
   var first = ss.getSheetByName('ورقة1') || ss.getSheetByName('Sheet1');
   if (first && first.getLastRow() === 0 && ss.getSheets().length > 2) ss.deleteSheet(first);
@@ -46,6 +55,7 @@ function doPost(e) {
         .setFontWeight('bold').setBackground('#22577B').setFontColor('#ffffff');
       sh.setFrozenRows(1);
       sh.setRightToLeft(true);
+      textCols_(sh, cols);
     }
 
     let headers = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), 1)).getValues()[0];
@@ -62,7 +72,9 @@ function doPost(e) {
     const row = headers.map(function (h, i) {
       if (i === 0) return new Date();
       if (h === 'النموذج') return p.title || p.form || '';
-      return p[h] !== undefined ? p[h] : '';
+      if (p[h] === undefined || p[h] === '') return '';
+      /* الفاصلة العليا تُبقي الصفر الأول في أرقام الجوال */
+      return h.indexOf('الجوال') !== -1 ? "'" + p[h] : p[h];
     });
     sh.appendRow(row);
     sh.autoResizeColumns(1, headers.length);
