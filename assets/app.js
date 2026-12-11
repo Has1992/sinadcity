@@ -159,6 +159,10 @@ const esc = s => s.replace(/[<>&]/g, c => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;"
 /* ---------- الإرسال ---------- */
 form.addEventListener("submit", async e => {
   e.preventDefault();
+  if (form.dataset.sent === "true" || form.dataset.sending === "true") return;
+
+  const btn = $("[type=submit]", form);
+  const btnText = btn ? btn.textContent : "";
   const errors = validate(), box = $("#summary"), ok = $("#ok");
   ok.dataset.show = "false";
 
@@ -174,7 +178,10 @@ form.addEventListener("submit", async e => {
 
   const body = asText();
   const first = (form.querySelector("[data-v^=name]").value.split(" ")[0]) || "";
-  let note;
+  let note, sent = false;
+
+  form.dataset.sending = "true";
+  if (btn) { btn.disabled = true; btn.textContent = "جارٍ الإرسال…"; }
 
   const endpoint = (CONFIG.ENDPOINTS && CONFIG.ENDPOINTS[form.dataset.code]) || CONFIG.SHEET_ENDPOINT;
 
@@ -200,6 +207,7 @@ form.addEventListener("submit", async e => {
         await fetch(endpoint, { method:"POST", mode:"no-cors", body:payload });
       }
       note = "وصلنا تسجيلك، وسنتواصل معك على الجوال.";
+      sent = true;
     } catch {
       note = "تعذّر الإرسال، فأعد المحاولة بعد لحظات.";
     }
@@ -208,10 +216,26 @@ form.addEventListener("submit", async e => {
     window.location.href = "mailto:" + CONFIG.PR_EMAIL +
       "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     note = "اضغط «إرسال» في نافذة البريد ليصلنا تسجيلك.";
+    sent = true;
+  }
+
+  form.dataset.sending = "false";
+
+  if (sent) {
+    form.dataset.sent = "true";
+    $$("fieldset, .actions", form).forEach(el => { el.hidden = true; });
+  } else if (btn) {
+    btn.disabled = false;
+    btn.textContent = btnText;
   }
 
   ok.dataset.show = "true";
-  ok.innerHTML = "<h2>شكرًا لك " + esc(first) + "</h2><p>" + esc(note) + "</p>" +
-                 "<pre>" + esc(body) + "</pre>";
+  ok.innerHTML = sent
+    ? "<h2>شكرًا لك " + esc(first) + "</h2>" +
+      "<p>شكرًا لمشاركتنا في اليوم العالمي للأشخاص ذوي الإعاقة ٢٠٢٦.</p>" +
+      "<p>" + esc(note) + "</p>" +
+      "<pre>" + esc(body) + "</pre>" +
+      "<p class=\"sig\">مدينة سناد… نحن سندك.</p>"
+    : "<h2>" + esc(note) + "</h2>";
   ok.scrollIntoView({ block:"center" });
 });

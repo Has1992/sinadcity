@@ -212,3 +212,5 @@ footer .slogan{color:var(--navy);font-weight:700}
   .card{box-shadow:none}
   .actions,.footbar,footer{display:none}
 }
+
+.ok .sig{margin:14px 0 0;font-weight:700;color:var(--navy)}
